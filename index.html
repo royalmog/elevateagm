@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./react.production.min.js"></script>
+<script src="./react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>2% Realty Annual Conference 2027 · Jersey Day in Calgary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:#06202f;font-family:'Barlow Semi Condensed',sans-serif;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#7cbd42}a:hover{color:#9bd166}input::placeholder,textarea::placeholder{color:rgba(6,32,47,.4)}input:focus,textarea:focus{outline:3px solid #7cbd42;outline-offset:0}img{max-width:100%}::selection{background:#7cbd42;color:#06202f}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes sweepL{0%{transform:rotate(22deg)}100%{transform:rotate(-4deg)}}
+@keyframes sweepR{0%{transform:rotate(-22deg)}100%{transform:rotate(4deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes flicker{0%,100%{opacity:.9}48%{opacity:1}50%{opacity:.75}52%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</helmet>
+<div style="min-height:100vh;background:#06202f;color:#fff;overflow-x:hidden;position:relative">
+
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E')"></div>
+
+<nav style="position:sticky;top:0;z-index:40;background:rgba(6,32,47,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(124,189,66,.25)">
+  <div style="max-width:1280px;margin:0 auto;padding:12px clamp(20px,5vw,48px);display:flex;align-items:center;gap:20px">
+    <a href="#top" style="flex:none;display:flex;align-items:center;text-decoration:none"><img src="logo-2pct-white.png" alt="2% Realty" style="height:clamp(40px,5vw,52px);width:auto;display:block"></a>
+    <div style="flex:1"></div>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;gap:28px;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase">
+        <a href="#jersey" style="color:#fff;text-decoration:none" style-hover="color:#7cbd42">Jersey Day</a>
+        <a href="#about" style="color:#fff;text-decoration:none" style-hover="color:#7cbd42">The Day</a>
+        <a href="#playbook" style="color:#fff;text-decoration:none" style-hover="color:#7cbd42">Playbook</a>
+        <a href="#food" style="color:#fff;text-decoration:none" style-hover="color:#7cbd42">Food</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{ openContact }}" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(17px,2vw,20px);letter-spacing:.06em;text-transform:uppercase;padding:8px clamp(12px,2vw,20px);white-space:nowrap;cursor:pointer;transform:skewX(-10deg)" style-hover="background:#fff;color:#06202f;border-color:#fff">Contact us</button>
+    </sc-if>
+    <a href="#register" style="background:#7cbd42;color:#06202f;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(17px,2vw,20px);letter-spacing:.06em;text-transform:uppercase;padding:10px clamp(14px,2vw,22px);white-space:nowrap;transform:skewX(-10deg)" style-hover="background:#9bd166;color:#06202f">{{ navRegLabel }}</a>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="width:44px;height:44px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:transparent;border:2px solid rgba(255,255,255,.3);cursor:pointer;padding:0">
+        <span style="width:20px;height:2px;background:#fff"></span><span style="width:20px;height:2px;background:#fff"></span><span style="width:20px;height:2px;background:#fff"></span>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;padding:8px clamp(20px,5vw,48px) 20px;border-top:1px solid rgba(255,255,255,.1)">
+      <a href="#jersey" onClick="{{ closeMenu }}" style="color:#fff;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:28px;text-transform:uppercase;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)">Jersey Day</a>
+      <a href="#about" onClick="{{ closeMenu }}" style="color:#fff;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:28px;text-transform:uppercase;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)">The Day</a>
+      <a href="#playbook" onClick="{{ closeMenu }}" style="color:#fff;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:28px;text-transform:uppercase;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)">Playbook</a>
+      <a href="#food" onClick="{{ closeMenu }}" style="color:#fff;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:28px;text-transform:uppercase;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)">Food &amp; Drink</a>
+      <button type="button" onClick="{{ openContact }}" style="text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;color:#fff;font-family:'Big Shoulders Display';font-weight:900;font-size:28px;text-transform:uppercase;padding:12px 0">Contact us</button>
+      <a href="#register" onClick="{{ closeMenu }}" style="color:#7cbd42;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:28px;text-transform:uppercase;padding:12px 0">Register</a>
+    </div>
+  </sc-if>
+</nav>
+
+<header id="top" data-screen-label="Hero" onMouseMove="{{ onHeroMove }}" style="position:relative;overflow:hidden;background-color:#06202f;background-image:radial-gradient(ellipse 90% 55% at 50% 115%,rgba(124,189,66,.32),transparent 70%)">
+  {{ beams }}
+  <div aria-hidden="true" style="position:absolute;left:-10%;right:-10%;bottom:0;height:60%;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 2px,transparent 2px 8.33%),linear-gradient(0deg,rgba(124,189,66,.12),transparent);transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);pointer-events:none"></div>
+  <div ref="{{ bigRef }}" aria-hidden="true" style="position:absolute;right:-4vw;bottom:-14vw;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(320px,52vw,820px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(124,189,66,.22);pointer-events:none;transition:transform .3s ease-out;user-select:none">2%</div>
+
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,48px) clamp(64px,8vw,112px)">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <span style="display:inline-flex;background:#7cbd42;color:#06202f;font-weight:700;font-size:clamp(15px,1.4vw,16px);letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;transform:skewX(-10deg)">Fri · Jan 15 · 2027 · Calgary</span>
+      <span style="display:inline-flex;border:2px solid #fff;color:#fff;font-weight:700;font-size:clamp(15px,1.4vw,16px);letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;transform:skewX(-10deg)">Jersey Day</span>
+    </div>
+    <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(40px,5vw,72px);align-items:start">
+      <div>
+        <h1 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(56px,6.6vw,100px);letter-spacing:-.01em;overflow-wrap:anywhere">
+          <span style="display:block">2% Realty</span>
+          <span style="display:block;color:transparent;-webkit-text-stroke:2px #fff">Annual</span>
+          <span style="display:block;color:#7cbd42;text-shadow:0 0 40px rgba(124,189,66,.45)">Conference</span>
+        </h1>
+        <p style="margin:28px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.2;max-width:26ch;font-weight:600;text-wrap:pretty">Join the 2% Realty family for an action-packed day focused on the future of real estate and AI.</p>
+        <p style="margin:16px 0 0;font-size:clamp(18px,1.6vw,20px);line-height:1.55;max-width:46ch;color:rgba(255,255,255,.82);text-wrap:pretty">Learn how to harness cutting-edge tools to save hours of work, boost productivity, and deliver a next-level client experience. A full-day business development event for agents at the Calgary Real Estate Board.</p>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:36px">
+          <a href="#register" style="display:inline-flex;background:#7cbd42;color:#06202f;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:24px;letter-spacing:.06em;text-transform:uppercase;padding:16px 32px;transform:skewX(-10deg);box-shadow:6px 6px 0 #fff;transition:box-shadow .2s,transform .2s" style-hover="background:#9bd166;color:#06202f;box-shadow:10px 10px 0 #fff;transform:skewX(-10deg) translate(-3px,-3px)"><span style="display:inline-block;transform:skewX(10deg)">Get your ticket</span></a>
+          <a href="#jersey" style="display:inline-flex;color:#fff;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:24px;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;border:2px solid rgba(255,255,255,.6);transform:skewX(-10deg)" style-hover="background:#fff;color:#06202f"><span style="display:inline-block;transform:skewX(10deg)">Jersey Day</span></a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div id="reel" style="position:relative;padding:10px;background:rgba(3,23,34,.7);border:1px solid rgba(124,189,66,.35);scroll-margin-top:96px;box-shadow:0 40px 80px rgba(0,0,0,.45)">
+          <div aria-hidden="true" style="position:absolute;top:-6px;left:-6px;width:36px;height:36px;border-top:5px solid #7cbd42;border-left:5px solid #7cbd42"></div>
+          <div aria-hidden="true" style="position:absolute;top:-6px;right:-6px;width:36px;height:36px;border-top:5px solid #7cbd42;border-right:5px solid #7cbd42"></div>
+          <div aria-hidden="true" style="position:absolute;bottom:-6px;left:-6px;width:36px;height:36px;border-bottom:5px solid #7cbd42;border-left:5px solid #7cbd42"></div>
+          <div aria-hidden="true" style="position:absolute;bottom:-6px;right:-6px;width:36px;height:36px;border-bottom:5px solid #7cbd42;border-right:5px solid #7cbd42"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 10px;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase">
+            <span style="display:flex;align-items:center;gap:8px">{{ liveDot }}2% TV</span>
+            <span style="color:rgba(255,255,255,.7)">Conference 2027</span>
+          </div>
+          <sc-if value="{{ hasVideo }}" hint-placeholder-val="{{ false }}">
+            <div style="aspect-ratio:16/9;background:#000"><iframe src="{{ videoEmbed }}" title="Conference video" style="width:100%;height:100%;border:0;display:block" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen="true"></iframe></div>
+          </sc-if>
+          <sc-if value="{{ noVideo }}" hint-placeholder-val="{{ true }}">
+            <div style="aspect-ratio:16/9;background:#000"><iframe src="reel.html" title="2% Realty Conference 2027 video" loading="lazy" style="width:100%;height:100%;border:0;display:block"></iframe></div>
+          </sc-if>
+        </div>
+        <div style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;padding:0 14px;background:#7cbd42;color:#06202f;font-family:'Big Shoulders Display';font-weight:900;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1">Puck drop in</div>
+          <sc-for list="{{ clock }}" as="c" hint-placeholder-count="4">
+            <div style="flex:1 1 64px;display:flex;flex-direction:column;align-items:center;padding:10px 6px 8px;background:#031722;border:1px solid rgba(124,189,66,.3)">
+              <span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(36px,3.6vw,48px);line-height:.9;color:#7cbd42;text-shadow:0 0 18px rgba(124,189,66,.6);font-variant-numeric:tabular-nums">{{ c.v }}</span>
+              <span style="margin-top:4px;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)">{{ c.l }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<section id="details" data-screen-label="01 Details" style="background:#06202f;color:#fff;scroll-margin-top:72px">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(20px,5vw,48px) clamp(72px,9vw,120px)">
+    <div data-reveal="true" style="display:grid;grid-template-columns:{{ detailCols }};gap:2px;background:rgba(124,189,66,.35);border:2px solid #7cbd42;box-shadow:0 0 0 6px #06202f,0 0 0 8px rgba(124,189,66,.35)">
+      <div style="display:flex;flex-direction:column;gap:8px;padding:28px;background:#031722"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(22px,2vw,26px);letter-spacing:.14em;text-transform:uppercase;line-height:1;color:#7cbd42">When</span><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(28px,2.6vw,34px);text-transform:uppercase;line-height:1">Friday, January 15, 2027</span><span style="font-size:18px;font-weight:500;color:rgba(255,255,255,.78)">8:30am to 4:00pm</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:28px;background:#031722"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(22px,2vw,26px);letter-spacing:.14em;text-transform:uppercase;line-height:1;color:#7cbd42">Where</span><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(28px,2.6vw,34px);text-transform:uppercase;line-height:1">Calgary Real Estate Board</span><span style="font-size:18px;font-weight:500;color:rgba(255,255,255,.78)">300 Manning Road NE, Calgary</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:28px;background:#031722"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(22px,2vw,26px);letter-spacing:.14em;text-transform:uppercase;line-height:1;color:#7cbd42">Dress code</span><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(28px,2.6vw,34px);text-transform:uppercase;line-height:1">Jersey + jeans</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:28px;background:#7cbd42;color:#06202f"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(22px,2vw,26px);letter-spacing:.14em;text-transform:uppercase;line-height:1">Ticket</span><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:60px;line-height:.85">$149 <span style="font-size:22px">CAD</span></span><span style="font-size:18px;font-weight:600">Breakfast, Lunch, and Dinner at Hy's Steakhouse included</span><a href="#register" style="align-self:flex-start;margin-top:10px;display:inline-flex;background:#06202f;color:#7cbd42;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase;padding:12px 24px;transform:skewX(-10deg);box-shadow:4px 4px 0 #fff;transition:box-shadow .2s,transform .2s" style-hover="background:#0b3a52;color:#7cbd42;box-shadow:7px 7px 0 #fff;transform:skewX(-10deg) translate(-2px,-2px)"><span style="display:inline-block;transform:skewX(10deg)">Register today</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="jersey" data-screen-label="02 Jersey Day" style="position:relative;background-color:#f4f1ea;background-image:repeating-linear-gradient(90deg,rgba(6,32,47,.05) 0 1px,transparent 1px 28px);color:#06202f;scroll-margin-top:72px;clip-path:polygon(0 4vw,100% 0,100% 100%,0 100%);margin-top:-4vw">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(96px,12vw,160px) clamp(20px,5vw,48px) clamp(72px,10vw,128px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,80px);align-items:center">
+    <div data-reveal="true">
+      <div style="display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:0;background:#06202f;color:#7cbd42;padding:4px 12px;transform:skewX(-10deg)">01</span>Jersey Day</div>
+      <h2 style="margin:18px 0 0;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(60px,8.4vw,128px)">Wear your <span style="color:transparent;-webkit-text-stroke:2.5px #06202f">team</span></h2>
+      <p style="margin:24px 0 0;font-size:clamp(18px,1.6vw,20px);line-height:1.6;max-width:46ch;text-wrap:pretty">It's Jersey Day. Hockey, football, soccer, basketball, baseball, curling, your kid's U11 team - wear the jersey you actually cheer for. Dress code for the day is jersey and jeans.</p>
+      <div style="margin-top:28px;display:flex;align-items:center;gap:16px;background:#06202f;color:#fff;padding:18px 24px;max-width:520px;transform:skewX(-6deg);box-shadow:6px 6px 0 #7cbd42">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cbd42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;transform:skewX(6deg)"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"></path></svg>
+        <span style="font-size:clamp(18px,1.6vw,20px);font-weight:700;transform:skewX(6deg)"><span style="color:#7cbd42">Prize</span> for best jersey, voted on at lunch.</span>
+      </div>
+      <p style="margin:20px 0 0;font-size:17px;font-style:italic;font-weight:500;color:rgba(6,32,47,.7)">Not a sports person? Come as you are. We won't check.</p>
+      <div style="margin-top:32px;display:flex"><a href="#register" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#06202f;color:#7cbd42;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;transform:skewX(-10deg);box-shadow:5px 5px 0 #7cbd42;transition:box-shadow .2s,transform .2s" style-hover="background:#0b3a52;color:#7cbd42;box-shadow:9px 9px 0 #7cbd42;transform:skewX(-10deg) translate(-3px,-3px)"><span style="display:inline-block;transform:skewX(10deg)">Register today · $149</span></a></div>
+
+    </div>
+
+    <div data-reveal="true" style="position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;background-color:#06202f;background-image:repeating-linear-gradient(135deg,rgba(124,189,66,.14) 0 2px,transparent 2px 22px),radial-gradient(circle at 50% 40%,rgba(124,189,66,.35),transparent 60%);display:flex;align-items:center;justify-content:center;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)">
+      <div aria-hidden="true" style="position:absolute;top:20px;left:12%;font-weight:700;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#7cbd42">Team 2% · Away kit</div>
+      <svg viewBox="-6 0 412 420" style="width:74%;height:auto;display:block;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45));transition:transform .4s" aria-label="2% Realty jersey with the number 2">
+        <path d="M130 30 L70 55 Q40 70 30 110 L8 330 L62 340 L84 170 L86 400 Q200 412 314 400 L316 170 L338 340 L392 330 L370 110 Q360 70 330 55 L270 30 Q200 52 130 30 Z" fill="#0b2a3c" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"></path>
+        <path d="M130 30 Q200 56 270 30" fill="none" stroke="#7cbd42" stroke-width="14" stroke-linecap="round"></path>
+        <path d="M13 278 L70 278 L67 298 L11 298 Z" fill="#7cbd42"></path><path d="M387 278 L330 278 L333 298 L389 298 Z" fill="#7cbd42"></path>
+        <path d="M11 302 L67 302 L66 310 L10 310 Z" fill="#ffffff"></path><path d="M389 302 L333 302 L334 310 L390 310 Z" fill="#ffffff"></path>
+        <rect x="86" y="340" width="228" height="16" fill="#7cbd42"></rect><rect x="86" y="362" width="228" height="8" fill="#ffffff"></rect><rect x="86" y="376" width="228" height="16" fill="#7cbd42"></rect>
+        <path id="namearc" d="M92 158 Q200 124 308 158" fill="none"></path>
+        <text font-family="Big Shoulders Display" font-weight="900" font-size="28" letter-spacing="3" fill="#ffffff"><textPath href="#namearc" startOffset="50%" text-anchor="middle">SUPER AGENT</textPath></text>
+        <text x="200" y="318" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="180" fill="#ffffff" stroke="#7cbd42" stroke-width="9" paint-order="stroke">2</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-screen-label="03 The Day" style="position:relative;overflow:hidden;background:#06202f;color:#fff;scroll-margin-top:72px">
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,5vw,48px)">
+    <div data-reveal="true">
+      <div style="display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:0;background:#7cbd42;color:#06202f;padding:4px 12px;transform:skewX(-10deg)">02</span>The Day</div>
+      <h2 style="margin:18px 0 0;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(60px,8.4vw,128px);max-width:12ch">One day. <span style="color:#7cbd42">The whole team.</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px clamp(32px,5vw,72px);margin-top:48px;align-items:start">
+      <div data-reveal="true" style="display:flex;flex-direction:column;gap:20px">
+        <p style="margin:0;font-size:clamp(21px,2vw,26px);line-height:1.35;font-weight:600;text-wrap:pretty">The 2% Realty Conference is our once-a-year, full-day event for agents in the 2% Realty network. It's the one day each year everyone comes together in one room.</p>
+        <p style="margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:rgba(255,255,255,.85)">This year we're hosting it at the Calgary Real Estate Board, 300 Manning Road NE, Calgary, on Friday, January 15, 2027. The day is built for working agents. Sessions are practical and focused on things you can use in your business the following Monday: the AI tools agents are actually using, marketing that wins listings without a bigger budget, and referral strategies that keep business coming in.</p>
+        <p style="margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:rgba(255,255,255,.85)">Between sessions you'll meet agents from other offices, trade notes on what's working in their markets, and hear directly from 2% Realty leadership about the year ahead.</p>
+        <p style="margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:rgba(255,255,255,.85)">It's also Jersey Day. The dress code is your favourite sports jersey and jeans, and there's a prize for the best jersey in the room.</p>
+        <div style="margin-top:8px;display:flex"><a href="#register" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#7cbd42;color:#06202f;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;transform:skewX(-10deg);box-shadow:5px 5px 0 #fff;transition:box-shadow .2s,transform .2s" style-hover="background:#9bd166;color:#06202f;box-shadow:9px 9px 0 #fff;transform:skewX(-10deg) translate(-3px,-3px)"><span style="display:inline-block;transform:skewX(10deg)">Register today · $149</span></a></div>
+      </div>
+      <div data-reveal="true" style="display:flex;flex-direction:column;gap:16px">
+        <div style="background:#031722;border-left:6px solid #7cbd42;padding:clamp(24px,3vw,32px)">
+          <h3 style="margin:0 0 12px;font-family:'Big Shoulders Display';font-weight:900;font-size:32px;text-transform:uppercase;line-height:1">Who it's for</h3>
+          <p style="margin:0;font-size:18px;line-height:1.55;color:rgba(255,255,255,.85)">2% Realty agents, team members and staff. New agents get a fast start on tools and systems. Experienced agents get fresh ideas and a room full of peers to learn from.</p>
+        </div>
+        <div style="background:#7cbd42;color:#06202f;padding:clamp(24px,3vw,32px)">
+          <h3 style="margin:0 0 16px;font-family:'Big Shoulders Display';font-weight:900;font-size:32px;text-transform:uppercase;line-height:1">What your ticket covers</h3>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:19px;font-weight:600;line-height:1.4">
+            <li style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Full day conference access</li>
+            <li style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Breakfast, Lunch &amp; Dinner included</li>
+            <li style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Networking opportunities</li>
+            <li style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Conference materials &amp; resources</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="playbook" data-screen-label="04 Playbook" style="background-color:#f4f1ea;background-image:linear-gradient(rgba(6,32,47,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(6,32,47,.05) 1px,transparent 1px);background-size:40px 40px;color:#06202f;scroll-margin-top:72px;clip-path:polygon(0 0,100% 4vw,100% 100%,0 100%)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(96px,12vw,160px) clamp(20px,5vw,48px) clamp(72px,10vw,128px)">
+    <div data-reveal="true">
+      <div style="display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:0;background:#06202f;color:#7cbd42;padding:4px 12px;transform:skewX(-10deg)">03</span>The Playbook</div>
+      <h2 style="margin:18px 0 0;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(56px,8vw,120px);max-width:14ch">What you'll <span style="color:transparent;-webkit-text-stroke:2.5px #06202f">walk away</span> with</h2>
+      <p style="margin:24px 0 48px;font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:56ch;font-weight:500">Every session is built around one goal: leave with tools and ideas you can put to work in your business the next day.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">
+      <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="6">
+        <div data-reveal="true">
+          <div style="position:relative;height:100%;overflow:hidden;background:#06202f;color:#fff;padding:clamp(24px,3vw,32px);padding-bottom:44px;border-radius:14px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s" style-hover="transform:translateY(-8px) rotate(-1.2deg);box-shadow:10px 14px 0 #7cbd42">
+            <div aria-hidden="true" style="position:absolute;right:-10px;top:-24px;font-family:'Big Shoulders Display';font-weight:900;font-size:170px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(124,189,66,.35)">{{ p.d }}</div>
+            <div style="position:relative;font-family:'Big Shoulders Display';font-weight:900;font-size:22px;letter-spacing:.1em;color:#7cbd42">{{ p.n }}</div>
+            <h3 style="position:relative;margin:56px 0 12px;font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(30px,2.8vw,36px);text-transform:uppercase;line-height:.95;max-width:12ch">{{ p.title }}</h3>
+            <p style="position:relative;margin:0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.82)">{{ p.body }}</p>
+            <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column"><div style="height:6px;background:#fff"></div><div style="height:12px;background:#7cbd42"></div></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:48px;display:flex;justify-content:center"><a href="#register" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#06202f;color:#7cbd42;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;transform:skewX(-10deg);box-shadow:5px 5px 0 #7cbd42;transition:box-shadow .2s,transform .2s" style-hover="background:#0b3a52;color:#7cbd42;box-shadow:9px 9px 0 #7cbd42;transform:skewX(-10deg) translate(-3px,-3px)"><span style="display:inline-block;transform:skewX(10deg)">Register today · $149</span></a></div>
+  </div>
+</section>
+
+<section id="food" data-screen-label="05 Food" style="background:#06202f;color:#fff;scroll-margin-top:72px">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,5vw,48px)">
+    <div data-reveal="true">
+      <div style="display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:0;background:#7cbd42;color:#06202f;padding:4px 12px;transform:skewX(-10deg)">04</span>All included</div>
+      <h2 style="margin:18px 0 56px;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(60px,8.4vw,128px)">Food <span style="color:#7cbd42">&amp;</span> Drink</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 20px">
+      <div data-reveal="true" style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:22px;color:#06202f;background:#7cbd42;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none">1</span><span style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#7cbd42 0 10px,transparent 10px 18px)"></span></div>
+        <div style="font-weight:700;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#7cbd42">Morning</div>
+        <h3 style="margin:0;min-height:1.9em;font-family:'Big Shoulders Display';font-weight:900;font-size:36px;text-transform:uppercase;line-height:.95">Breakfast<br>Included</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.82)">Start your day right with a delicious breakfast and plenty of coffee. Please notify us of any dietary restrictions.</p>
+      </div>
+      <div data-reveal="true" style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:22px;color:#06202f;background:#7cbd42;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none">2</span><span style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#7cbd42 0 10px,transparent 10px 18px)"></span></div>
+        <div style="font-weight:700;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#7cbd42">Midday</div>
+        <h3 style="margin:0;min-height:1.9em;font-family:'Big Shoulders Display';font-weight:900;font-size:36px;text-transform:uppercase;line-height:.95">Lunch<br>Included</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.82)">Enjoy lunch and networking time with fellow agents and office leaders, plus Jersey Day prize voting. Please notify us of any dietary restrictions.</p>
+      </div>
+      <div data-reveal="true" style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:22px;color:#06202f;background:#7cbd42;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none">3</span><span style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#7cbd42 0 10px,transparent 10px 18px)"></span></div>
+        <div style="font-weight:700;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#7cbd42">All day</div>
+        <h3 style="margin:0;min-height:1.9em;font-family:'Big Shoulders Display';font-weight:900;font-size:36px;text-transform:uppercase;line-height:.95">Coffee &amp; Snacks All Day</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.82)">Keep fuelled between sessions with coffee, tea, and snacks available all day. Perfect for catching up with colleagues between talks.</p>
+      </div>
+      <div data-reveal="true" style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:22px;color:#06202f;background:#7cbd42;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none">4</span><span style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#7cbd42 0 10px,transparent 10px 18px)"></span></div>
+        <div style="font-weight:700;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#7cbd42">Evening</div>
+        <h3 style="margin:0;min-height:1.9em;font-family:'Big Shoulders Display';font-weight:900;font-size:36px;text-transform:uppercase;line-height:.95">Dinner<br>Included</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.82)">Wrap up the day with dinner at Hy's Steakhouse. A chance to relax and celebrate with fellow agents and office leaders after the conference. Please notify us of any dietary restrictions.</p>
+      </div>
+    </div>
+    <div style="margin-top:56px;display:flex;justify-content:center"><a href="#register" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#7cbd42;color:#06202f;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;transform:skewX(-10deg);box-shadow:5px 5px 0 #fff;transition:box-shadow .2s,transform .2s" style-hover="background:#9bd166;color:#06202f;box-shadow:9px 9px 0 #fff;transform:skewX(-10deg) translate(-3px,-3px)"><span style="display:inline-block;transform:skewX(10deg)">Register today · $149</span></a></div>
+  </div>
+</section>
+
+<section id="register" data-screen-label="06 Register" style="background-color:#7cbd42;background-image:repeating-linear-gradient(135deg,rgba(6,32,47,.07) 0 2px,transparent 2px 26px);color:#06202f;scroll-margin-top:72px;clip-path:polygon(0 4vw,100% 0,100% 100%,0 100%)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(96px,12vw,160px) clamp(20px,5vw,48px) clamp(72px,10vw,128px)">
+    <div data-reveal="true">
+      <div style="display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase"><span style="font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:0;background:#06202f;color:#7cbd42;padding:4px 12px;transform:skewX(-10deg)">05</span>Register</div>
+      <h2 style="margin:18px 0 48px;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(64px,9vw,140px)">Make the <span style="color:#fff;-webkit-text-stroke:3px #06202f;paint-order:stroke fill">roster</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px clamp(24px,4vw,48px);align-items:start">
+      <div style="background:#fff;padding:clamp(20px,3vw,40px);box-shadow:10px 10px 0 #06202f">
+        <div style="display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap">
+          <span style="{{ s1Style }}">1 · Details</span><span style="{{ s2Style }}">2 · Pay with Square</span><span style="{{ s3Style }}">3 · Done</span>
+        </div>
+        <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submitDetails }}" novalidate="true" style="display:flex;flex-direction:column;gap:18px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase">Full name<input autocomplete="name" value="{{ f.name }}" onChange="{{ onName }}" style="width:100%;font:500 18px 'Barlow Semi Condensed';letter-spacing:0;text-transform:none;padding:14px 16px;border:2px solid #06202f;background:#fff;color:#06202f"><span style="font-size:15px;letter-spacing:0;text-transform:none;color:#b3261e">{{ e.name }}</span></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase">Email<input type="email" autocomplete="email" value="{{ f.email }}" onChange="{{ onEmail }}" style="width:100%;font:500 18px 'Barlow Semi Condensed';letter-spacing:0;text-transform:none;padding:14px 16px;border:2px solid #06202f;background:#fff;color:#06202f"><span style="font-size:15px;letter-spacing:0;text-transform:none;color:#b3261e">{{ e.email }}</span></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase">Phone<input type="tel" autocomplete="tel" value="{{ f.phone }}" onChange="{{ onPhone }}" style="width:100%;font:500 18px 'Barlow Semi Condensed';letter-spacing:0;text-transform:none;padding:14px 16px;border:2px solid #06202f;background:#fff;color:#06202f"><span style="font-size:15px;letter-spacing:0;text-transform:none;color:#b3261e">{{ e.phone }}</span></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase">Dietary needs (optional)<input placeholder="e.g. vegetarian, nut allergy" value="{{ f.diet }}" onChange="{{ onDiet }}" style="width:100%;font:500 18px 'Barlow Semi Condensed';letter-spacing:0;text-transform:none;padding:14px 16px;border:2px solid #06202f;background:#fff;color:#06202f"></label>
+            <button type="submit" style="margin-top:8px;cursor:pointer;border:0;background:#06202f;color:#fff;font-family:'Big Shoulders Display';font-weight:900;font-size:24px;letter-spacing:.05em;text-transform:uppercase;padding:16px 28px" style-hover="background:#0b3a52">Continue to payment</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <p style="margin:0;font-size:18px;overflow-wrap:anywhere">Registering <strong>{{ f.name }}</strong> · {{ f.email }}</p>
+            <p style="margin:0;font-size:18px;line-height:1.5">Payment is handled by Square. The button below opens Square's secure checkout in a new tab.</p>
+            <a href="{{ squareLink }}" target="_blank" rel="noopener" onClick="{{ goPay }}" style="display:flex;justify-content:center;align-items:center;gap:12px;cursor:pointer;background:#06202f;color:#fff;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:24px;letter-spacing:.05em;text-transform:uppercase;padding:18px 28px" style-hover="background:#0b3a52;color:#fff">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="flex:none"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Pay $149 with Square</a>
+            <button type="button" onClick="{{ back }}" style="align-self:flex-start;cursor:pointer;background:transparent;border:2px solid #06202f;color:#06202f;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px" style-hover="background:#06202f;color:#fff">Back</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;background:#06202f;color:#fff;padding:32px 20px">
+            <div style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(28px,3.4vw,40px);letter-spacing:.14em;text-transform:uppercase;overflow-wrap:anywhere">{{ lastName }}</div>
+            <div style="font-family:'Big Shoulders Display';font-weight:900;line-height:.85;font-size:clamp(140px,18vw,220px);color:#7cbd42;-webkit-text-stroke:5px #fff;paint-order:stroke fill">{{ jerseyNo }}</div>
+            <h3 style="margin:20px 0 8px;font-family:'Big Shoulders Display';font-weight:900;font-size:34px;text-transform:uppercase">You're on the roster</h3>
+            <p style="margin:0 auto;font-size:18px;line-height:1.5;max-width:36ch;color:rgba(255,255,255,.85);overflow-wrap:anywhere">Finish your $149 payment in the Square tab. Square will email your receipt to {{ f.email }}. See you at the Calgary Real Estate Board on January 15.</p>
+            <a href="{{ squareLink }}" target="_blank" rel="noopener" style="display:block;margin:20px auto 0;max-width:320px;background:#7cbd42;color:#06202f;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px" style-hover="background:#9bd166;color:#06202f">Reopen Square checkout</a>
+            <button type="button" onClick="{{ reset }}" style="margin-top:24px;cursor:pointer;background:transparent;border:2px solid #fff;color:#fff;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px" style-hover="background:#fff;color:#06202f">Register another</button>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="position:relative;background:#06202f;color:#fff;transform:rotate(1.5deg);box-shadow:0 30px 60px rgba(6,32,47,.35)">
+        <div aria-hidden="true" style="display:flex;flex-direction:column"><div style="height:8px;background:#fff"></div><div style="height:16px;background:#7cbd42"></div><div style="height:8px;background:#fff"></div></div>
+        <div style="padding:clamp(24px,3vw,40px)">
+          <div style="display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#7cbd42"><span>Admission · 1 attendee</span><span>Sec 2 · Row %</span></div>
+          <div style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(38px,4.4vw,56px);text-transform:uppercase;line-height:.9;margin-top:12px">2% Realty Conference 2027</div>
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr);margin-top:24px;font-size:18px;line-height:1.4">
+            <span style="padding:15px 20px 12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#7cbd42">When</span>
+            <span style="padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:500">Friday, January 15, 2027<br>8:30am to 4:00pm</span>
+            <span style="padding:15px 20px 12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#7cbd42">Where</span>
+            <span style="padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:500">Calgary Real Estate Board<br>300 Manning Road NE, Calgary</span>
+            <span style="padding:15px 20px 12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#7cbd42">Food</span>
+            <span style="padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:500">Breakfast, Lunch, and Dinner at Hy's Steakhouse included</span>
+            <span style="padding:15px 20px 12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#7cbd42">Dress</span>
+            <span style="padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:500">Jersey and jeans</span>
+          </div>
+        </div>
+        <div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:22px clamp(24px,3vw,40px) clamp(24px,3vw,32px);border-top:3px dashed rgba(255,255,255,.35)">
+          <div aria-hidden="true" style="position:absolute;left:-16px;top:-17px;width:32px;height:32px;border-radius:50%;background:#7cbd42"></div>
+          <div aria-hidden="true" style="position:absolute;right:-16px;top:-17px;width:32px;height:32px;border-radius:50%;background:#7cbd42"></div>
+          <span style="font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase">Total</span>
+          <span style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(60px,6.4vw,80px);line-height:.85;color:#7cbd42">$149<span style="font-size:20px;color:#fff"> CAD</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="position:relative;overflow:hidden;background:#06202f">
+  <div aria-hidden="true" style="display:flex;flex-direction:column"><div style="height:10px;background:#fff"></div><div style="height:18px;background:#06202f"></div><div style="height:10px;background:#7cbd42"></div></div>
+  <div style="max-width:1280px;margin:0 auto;padding:48px clamp(20px,5vw,48px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+    <img src="logo-2pct-white.png" alt="2% Realty" style="height:56px;width:auto;display:block">
+    <div style="display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)">
+      <span style="color:#fff">2% Realty Annual Conference · Friday, January 15, 2027</span>
+      <span>Calgary Real Estate Board · 300 Manning Road NE, Calgary</span>
+    </div>
+    <button type="button" onClick="{{ openContact }}" style="background:transparent;color:#7cbd42;border:2px solid #7cbd42;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase;padding:10px 22px;cursor:pointer;transform:skewX(-10deg)" style-hover="background:#7cbd42;color:#06202f">Contact us</button>
+  </div>
+</footer>
+
+<sc-if value="{{ contactOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeContact }}" style="position:fixed;inset:0;z-index:100;background:rgba(3,23,34,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px">
+  <div role="dialog" aria-label="Contact us" onClick="{{ stop }}" style="width:100%;max-width:520px;max-height:100%;overflow:auto;background:#f4f1ea;color:#06202f;border-top:10px solid #7cbd42;box-shadow:12px 12px 0 #7cbd42;padding:clamp(24px,4vw,40px)">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:16px">
+      <h2 style="margin:0;font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(44px,6vw,64px)">Contact us</h2>
+      <button type="button" onClick="{{ closeContact }}" aria-label="Close" style="width:44px;height:44px;flex:none;border:0;background:#06202f;color:#fff;font-size:24px;cursor:pointer;line-height:1">×</button>
+    </div>
+    <sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:20px 0 0;font-size:20px;line-height:1.5;font-weight:600">Thanks, {{ cf.name }}. We got your message and will be in touch soon.</p>
+      <button type="button" onClick="{{ closeContact }}" style="margin-top:24px;background:#06202f;color:#fff;border:0;font-family:'Big Shoulders Display';font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;cursor:pointer">Close</button>
+    </sc-if>
+    <sc-if value="{{ contactForm }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submitContact }}" style="margin-top:24px;display:flex;flex-direction:column;gap:16px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase">Name<input value="{{ cf.name }}" onChange="{{ onCName }}" autocomplete="name" style="font-family:'Barlow Semi Condensed';font-size:18px;font-weight:500;padding:12px 14px;border:2px solid #06202f;background:#fff;color:#06202f;letter-spacing:0;text-transform:none"><span style="font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:#b3261e">{{ ce.name }}</span></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase">Email<input type="email" value="{{ cf.email }}" onChange="{{ onCEmail }}" autocomplete="email" style="font-family:'Barlow Semi Condensed';font-size:18px;font-weight:500;padding:12px 14px;border:2px solid #06202f;background:#fff;color:#06202f;letter-spacing:0;text-transform:none"><span style="font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:#b3261e">{{ ce.email }}</span></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase">Phone<input type="tel" value="{{ cf.phone }}" onChange="{{ onCPhone }}" autocomplete="tel" style="font-family:'Barlow Semi Condensed';font-size:18px;font-weight:500;padding:12px 14px;border:2px solid #06202f;background:#fff;color:#06202f;letter-spacing:0;text-transform:none"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase">Message<textarea value="{{ cf.message }}" onChange="{{ onCMsg }}" rows="4" style="font-family:'Barlow Semi Condensed';font-size:18px;font-weight:500;padding:12px 14px;border:2px solid #06202f;background:#fff;color:#06202f;letter-spacing:0;text-transform:none;resize:vertical"></textarea><span style="font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:#b3261e">{{ ce.message }}</span></label>
+        <span style="font-size:15px;font-weight:600;color:#b3261e">{{ ce.send }}</span>
+        <button type="submit" style="background:#7cbd42;color:#06202f;border:0;font-family:'Big Shoulders Display';font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:16px 28px;cursor:pointer" style-hover="background:#9bd166">{{ contactLabel }}</button>
+      </form>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;videoUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Video&quot;},&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;roy.almog@2percentrealty.ca&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact form&quot;},&quot;squareLink&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://square.link/u/JZUedraF&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Payment&quot;}}">
+class Component extends DCLogic {
+  blank = { name: '', email: '', phone: '', diet: '', card: '', exp: '', cvc: '', zip: '' };
+  bigRef = React.createRef();
+  eventAt = new Date('2027-01-15T08:30:00-07:00').getTime();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1200, now: Date.now(), menu: false, step: 1, paying: false, f: { ...this.blank }, e: {}, jerseyNo: '00', contact: false, sending: false, sent: false, cf: { name: '', email: '', phone: '', message: '' }, ce: {}, jName: '', jNum: '2', kit: 'navy' };
+  kitDefs = {
+    navy: { label: 'Navy', body: '#0b2a3c', trim: '#7cbd42', num: '#ffffff', edge: '#ffffff' },
+    green: { label: 'Green', body: '#7cbd42', trim: '#06202f', num: '#06202f', edge: '#ffffff' },
+    white: { label: 'White', body: '#ffffff', trim: '#7cbd42', num: '#06202f', edge: '#7cbd42' }
+  };
+  cset(k) { return ev => { const v = ev.target.value; this.setState(s => ({ cf: { ...s.cf, [k]: v } })); }; }
+  async sendContact(ev) {
+    ev.preventDefault();
+    const { cf } = this.state, err = {};
+    if (!cf.name.trim()) err.name = 'Please enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(cf.email)) err.email = 'Please enter a valid email.';
+    if (!cf.message.trim()) err.message = 'Please enter a message.';
+    if (Object.keys(err).length) return this.setState({ ce: err });
+    const to = (this.props.contactEmail ?? 'roy.almog@2percentrealty.ca').trim();
+    if (!to) return this.setState({ ce: { send: 'Contact email not set yet.' } });
+    this.setState({ sending: true, ce: {} });
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '2% Conference contact: ' + cf.name, name: cf.name, email: cf.email, phone: cf.phone, message: cf.message, _template: 'table' }) });
+      if (!r.ok) throw 0;
+      this.setState({ sending: false, sent: true });
+    } catch (e) { this.setState({ sending: false, ce: { send: 'Could not send. Please try again.' } }); }
+  }
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    setTimeout(() => this.setupReveal(), 50);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); clearInterval(this.timer); this.io && this.io.disconnect(); }
+  setupReveal() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = [...document.querySelectorAll('[data-reveal]')];
+    const vh = window.innerHeight;
+    this.io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.style.opacity = '1'; x.target.style.transform = 'none'; this.io.unobserve(x.target); } }), { threshold: 0.12 });
+    els.forEach((el, i) => {
+      if (el.getBoundingClientRect().top < vh) return;
+      el.style.opacity = '0'; el.style.transform = 'translateY(48px)';
+      el.style.transition = 'opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1)';
+      el.style.transitionDelay = ((i % 3) * 80) + 'ms';
+      this.io.observe(el);
+    });
+  }
+  set(k) { return ev => { const v = ev.target.value; this.setState(s => ({ f: { ...s.f, [k]: v } })); }; }
+  embed(url) {
+    if (!url) return '';
+    let m = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); if (m) return 'https://www.youtube.com/embed/' + m[1];
+    m = url.match(/vimeo\.com\/(\d+)/); if (m) return 'https://player.vimeo.com/video/' + m[1];
+    return url;
+  }
+  tape(bg, fg, accent, rot, reverse, top, z) {
+    const h = React.createElement;
+    const items = ['Jersey Day', 'Friday January 15 2027', 'Calgary Real Estate Board', 'The future of real estate and AI', "Dinner at Hy's Steakhouse", '$149 CAD'];
+    const seq = k => items.flatMap((t, i) => [
+      h('span', { key: k + 't' + i, style: { padding: '0 28px', whiteSpace: 'nowrap' } }, t),
+      h('span', { key: k + 's' + i, style: { color: accent, whiteSpace: 'nowrap' } }, '2%')
+    ]);
+    return h('div', { style: { position: 'absolute', left: '-5%', width: '110%', top, zIndex: z, transform: `rotate(${rot}deg)`, background: bg, color: fg, padding: '14px 0', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,.35)' } },
+      h('div', { style: { display: 'flex', width: 'max-content', fontFamily: "'Big Shoulders Display'", fontWeight: 900, fontSize: 'clamp(26px,3.2vw,40px)', lineHeight: 1, textTransform: 'uppercase', letterSpacing: '.04em', animation: `tick ${reverse ? 60 : 45}s linear infinite${reverse ? ' reverse' : ''}` } }, seq('a'), seq('b')));
+  }
+  beamsEl() {
+    const h = React.createElement;
+    const beam = (side, anim) => h('div', { key: side, style: { position: 'absolute', top: '-30%', [side]: '8%', width: 'min(46vw,620px)', height: '160%', background: 'linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 72%)', clipPath: 'polygon(46% 0,54% 0,100% 100%,0 100%)', transformOrigin: '50% 0', filter: 'blur(10px)', animation: `${anim} 11s ease-in-out infinite alternate, flicker 7s linear infinite`, pointerEvents: 'none' } });
+    return h('div', { 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' } },
+      beam('left', 'sweepL'), beam('right', 'sweepR'),
+      h('div', { key: 'gl', style: { position: 'absolute', top: '-120px', left: '8%', width: '240px', height: '240px', borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)' } }),
+      h('div', { key: 'gr', style: { position: 'absolute', top: '-120px', right: '8%', width: '240px', height: '240px', borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)' } }));
+  }
+  renderVals() {
+    const { f, e, step } = this.state;
+    const mobile = this.state.w < 820;
+    const pill = 'font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;transform:skewX(-10deg);';
+    const on = pill + 'background:#06202f;color:#7cbd42', off = pill + 'background:#ece8de;color:rgba(6,32,47,.6)';
+    const vid = this.embed(this.props.videoUrl ?? '');
+    const left = Math.max(0, this.eventAt - this.state.now), p2 = n => String(n).padStart(2, '0');
+    const clock = [
+      { v: p2(Math.floor(left / 864e5)), l: 'Days' }, { v: p2(Math.floor(left / 36e5) % 24), l: 'Hrs' },
+      { v: p2(Math.floor(left / 6e4) % 60), l: 'Min' }, { v: p2(Math.floor(left / 1e3) % 60), l: 'Sec' }
+    ];
+    const kit = this.kitDefs[this.state.kit];
+    const kits = Object.entries(this.kitDefs).map(([id, k]) => ({
+      label: k.label, pick: () => this.setState({ kit: id }),
+      style: { cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', minHeight: '44px', fontFamily: "'Big Shoulders Display'", fontWeight: 900, fontSize: '18px', letterSpacing: '.06em', textTransform: 'uppercase', background: k.body, color: k.num, border: this.state.kit === id ? '3px solid #06202f' : '3px solid transparent', boxShadow: this.state.kit === id ? '4px 4px 0 #06202f' : 'inset 0 0 0 1px rgba(6,32,47,.25)', transform: 'skewX(-10deg)' }
+    }));
+    const h = React.createElement;
+    return {
+      isDesktop: !mobile, isMobile: mobile, menuOpen: mobile && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })), closeMenu: () => this.setState({ menu: false }),
+      navRegLabel: this.state.w < 480 ? 'Register' : 'Register · $149',
+      detailCols: this.state.w >= 1100 ? 'repeat(4,minmax(0,1fr))' : this.state.w >= 600 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
+      beams: this.beamsEl(),
+      liveDot: h('span', { style: { width: '10px', height: '10px', borderRadius: '50%', background: '#7cbd42', boxShadow: '0 0 10px #7cbd42', animation: 'pulse 1.4s ease-in-out infinite', display: 'inline-block' } }),
+      bigRef: this.bigRef,
+      onHeroMove: ev => {
+        const el = this.bigRef.current; if (!el) return;
+        const r = ev.currentTarget.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `translate(${x * -40}px,${y * -24}px)`;
+      },
+      clock,
+      kit, kits, jName: this.state.jName, jNum: this.state.jNum,
+      jNameShow: (this.state.jName.trim() || 'YOUR NAME').toUpperCase(), jNumShow: this.state.jNum || '2',
+      onJName: ev => this.setState({ jName: ev.target.value.slice(0, 12) }),
+      onJNum: ev => this.setState({ jNum: ev.target.value.replace(/\D/g, '').slice(0, 2) }),
+      contactOpen: this.state.contact, contactSent: this.state.sent, contactForm: !this.state.sent, cf: this.state.cf, ce: this.state.ce,
+      contactLabel: this.state.sending ? 'Sending…' : 'Send message',
+      openContact: () => this.setState({ contact: true, menu: false }), closeContact: () => this.setState(s => ({ contact: false, sent: false, cf: s.sent ? { name: '', email: '', phone: '', message: '' } : s.cf })),
+      stop: ev => ev.stopPropagation(), submitContact: ev => this.sendContact(ev),
+      onCName: this.cset('name'), onCEmail: this.cset('email'), onCPhone: this.cset('phone'), onCMsg: this.cset('message'),
+      hasVideo: !!vid, noVideo: !vid, videoEmbed: vid,
+      pillars: [
+        { n: '#1', d: '1', title: 'An AI toolkit you can use Monday', body: 'See the AI tools agents are using today, set up live in the room. Listing descriptions, CMA summaries, social captions, email replies and market updates, done in minutes instead of hours.' },
+        { n: '#2', d: '2', title: 'Hours back every week', body: 'Workflows that take the admin off your plate: transaction checklists, follow-up sequences, meeting notes and paperwork prep. Less time at the desk, more time with clients.' },
+        { n: '#3', d: '3', title: 'A next-level client experience', body: 'Use AI to respond faster, personalize every touchpoint and keep buyers and sellers informed at each step, so clients remember you and send their friends.' },
+        { n: '#4', d: '4', title: 'Marketing that wins listings', body: 'Practical ideas for standing out in your market and staying in front of your sphere, from content and video to listing presentations, without a bigger budget.' },
+        { n: '#5', d: '5', title: 'A referral engine', body: 'Strategies for building a network that keeps sending business your way, including how to work referrals across the 2% Realty family of offices.' },
+        { n: '#6', d: '6', title: 'Connections across the network', body: 'A full day with agents from other offices and markets. Trade notes on what is working, find referral partners and leave with people you can call.' }
+      ],
+      f, e, isStep1: step === 1, isStep2: step === 2, isStep3: step === 3,
+      s1Style: step === 1 ? on : off, s2Style: step === 2 ? on : off, s3Style: step === 3 ? on : off,
+      onName: this.set('name'), onEmail: this.set('email'), onPhone: this.set('phone'), onDiet: this.set('diet'),
+      onCard: this.set('card'), onExp: this.set('exp'), onCvc: this.set('cvc'), onZip: this.set('zip'),
+      submitDetails: ev => {
+        ev.preventDefault();
+        const err = {};
+        if (!f.name.trim()) err.name = 'Please enter your name.';
+        if (!/^\S+@\S+\.\S+$/.test(f.email)) err.email = 'Please enter a valid email.';
+        if (f.phone.replace(/\D/g, '').length < 10) err.phone = 'Please enter a 10-digit phone number.';
+        this.setState({ e: err, step: Object.keys(err).length ? 1 : 2 });
+      },
+      submitPay: ev => {
+        ev.preventDefault();
+        if (f.card.replace(/\D/g, '').length < 15 || !/^\d{2}\/?\d{2}$/.test(f.exp.trim()) || f.cvc.length < 3 || !f.zip.trim()) { this.setState({ e: { card: 'Please check your card details.' } }); return; }
+        this.setState({ paying: true, e: {} });
+        setTimeout(() => this.setState(s => ({ paying: false, step: 3, jerseyNo: String(10 + Math.floor(Math.random() * 89)) })), 1400);
+      },
+      squareLink: this.props.squareLink ?? 'https://square.link/u/JZUedraF',
+      goPay: () => {
+        const to = (this.props.contactEmail ?? 'roy.almog@2percentrealty.ca').trim();
+        if (to) fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '2% Conference registration: ' + f.name, name: f.name, email: f.email, phone: f.phone, dietary: f.diet || 'None', _template: 'table' }) }).catch(() => {});
+        this.setState({ step: 3, jerseyNo: String(10 + Math.floor(Math.random() * 89)) });
+      },
+      back: () => this.setState({ step: 1 }),
+      reset: () => this.setState({ step: 1, f: { ...this.blank }, e: {} }),
+      lastName: (f.name.trim().split(/\s+/).pop() || '').toUpperCase(), jerseyNo: this.state.jerseyNo
+    };
+  }
+}
+</script>
+</body>
+</html>
