@@ -285,8 +285,9 @@
             <div style="font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(28px,3.4vw,40px);letter-spacing:.14em;text-transform:uppercase;overflow-wrap:anywhere">{{ lastName }}</div>
             <div style="font-family:'Big Shoulders Display';font-weight:900;line-height:.85;font-size:clamp(140px,18vw,220px);color:#7cbd42;-webkit-text-stroke:5px #fff;paint-order:stroke fill">{{ jerseyNo }}</div>
             <h3 style="margin:20px 0 8px;font-family:'Big Shoulders Display';font-weight:900;font-size:34px;text-transform:uppercase">You're on the roster</h3>
-            <p style="margin:0 auto;font-size:18px;line-height:1.5;max-width:36ch;color:rgba(255,255,255,.85);overflow-wrap:anywhere">Finish your $149 payment in the Square tab. Square will email your receipt to {{ f.email }}. See you at the Calgary Real Estate Board on January 15.</p>
-            <a href="{{ squareLink }}" target="_blank" rel="noopener" style="display:block;margin:20px auto 0;max-width:320px;background:#7cbd42;color:#06202f;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px" style-hover="background:#9bd166;color:#06202f">Reopen Square checkout</a>
+            <sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}"><p style="margin:0 auto;font-size:18px;line-height:1.5;max-width:36ch;color:rgba(255,255,255,.85);overflow-wrap:anywhere">Payment received. Your Square receipt and a confirmation email are on the way. See you at the Calgary Real Estate Board on January 15.</p></sc-if>
+            <sc-if value="{{ unpaid }}" hint-placeholder-val="{{ true }}"><p style="margin:0 auto;font-size:18px;line-height:1.5;max-width:36ch;color:rgba(255,255,255,.85);overflow-wrap:anywhere">Finish your $149 payment in the Square tab. Square will email your receipt to {{ f.email }}. See you at the Calgary Real Estate Board on January 15.</p>
+            <a href="{{ squareLink }}" target="_blank" rel="noopener" style="display:block;margin:20px auto 0;max-width:320px;background:#7cbd42;color:#06202f;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px" style-hover="background:#9bd166;color:#06202f">Reopen Square checkout</a></sc-if>
             <button type="button" onClick="{{ reset }}" style="margin-top:24px;cursor:pointer;background:transparent;border:2px solid #fff;color:#fff;font-family:'Big Shoulders Display';font-weight:900;font-size:20px;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px" style-hover="background:#fff;color:#06202f">Register another</button>
           </div>
         </sc-if>
@@ -390,6 +391,14 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResize);
     this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
     setTimeout(() => this.setupReveal(), 50);
+    try {
+      if (new URLSearchParams(location.search).has('paid')) {
+        let r = {}; try { r = JSON.parse(localStorage.getItem('agmReg') || '{}'); } catch (x) {}
+        this.setState(s => ({ step: 3, paid: true, f: { ...s.f, name: r.name || '', email: r.email || '' }, jerseyNo: r.no || '27' }));
+        history.replaceState(null, '', location.pathname + '#register');
+        setTimeout(() => { const el = document.getElementById('register'); if (el) el.scrollIntoView(); }, 300);
+      }
+    } catch (x) {}
   }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); clearInterval(this.timer); this.io && this.io.disconnect(); }
   setupReveal() {
@@ -480,7 +489,7 @@ class Component extends DCLogic {
         { n: '#5', d: '5', title: 'A referral engine', body: 'Strategies for building a network that keeps sending business your way, including how to work referrals across the 2% Realty family of offices.' },
         { n: '#6', d: '6', title: 'Connections across the network', body: 'A full day with agents from other offices and markets. Trade notes on what is working, find referral partners and leave with people you can call.' }
       ],
-      f, e, isStep1: step === 1, isStep2: step === 2, isStep3: step === 3,
+      f, e, paid: !!this.state.paid, unpaid: !this.state.paid, isStep1: step === 1, isStep2: step === 2, isStep3: step === 3,
       s1Style: step === 1 ? on : off, s2Style: step === 2 ? on : off, s3Style: step === 3 ? on : off,
       onName: this.set('name'), onEmail: this.set('email'), onPhone: this.set('phone'), onDiet: this.set('diet'),
       onCard: this.set('card'), onExp: this.set('exp'), onCvc: this.set('cvc'), onZip: this.set('zip'),
@@ -501,8 +510,12 @@ class Component extends DCLogic {
       squareLink: this.props.squareLink ?? 'https://square.link/u/JZUedraF',
       goPay: () => {
         const to = (this.props.contactEmail ?? 'roy.almog@2percentrealty.ca').trim();
-        if (to) fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '2% Conference registration: ' + f.name, name: f.name, email: f.email, phone: f.phone, dietary: f.diet || 'None', _template: 'table' }) }).catch(() => {});
-        this.setState({ step: 3, jerseyNo: String(10 + Math.floor(Math.random() * 89)) });
+        const no = String(10 + Math.floor(Math.random() * 89));
+        try { localStorage.setItem('agmReg', JSON.stringify({ name: f.name, email: f.email, no })); } catch (x) {}
+        const first = f.name.trim().split(/\s+/)[0] || 'there';
+        const auto = 'Hi ' + first + ',\n\nYou are on the roster for the 2% Realty Annual Conference 2027 - Jersey Day.\n\nJersey number: #' + no + '\n\nWHEN: Friday, January 15, 2027, 8:30am to 4:00pm\nWHERE: Calgary Real Estate Board, 300 Manning Road NE, Calgary\nFOOD: Breakfast, lunch, and dinner at Hy\'s Steakhouse included\nDRESS: Jersey and jeans\nTICKET: $149 CAD\n\nSquare emails your payment receipt separately. If you did not finish checkout, you can pay here: ' + (this.props.squareLink ?? 'https://square.link/u/JZUedraF') + '\n\nEvent details: https://elevateagm.com\nQuestions: ' + to + '\n\nSee you on January 15.\n2% Realty';
+        if (to) fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '2% Conference registration: ' + f.name, name: f.name, email: f.email, phone: f.phone, dietary: f.diet || 'None', jersey: '#' + no, _template: 'table', _autoresponse: auto }) }).catch(() => {});
+        this.setState({ step: 3, jerseyNo: no });
       },
       back: () => this.setState({ step: 1 }),
       reset: () => this.setState({ step: 1, f: { ...this.blank }, e: {} }),
