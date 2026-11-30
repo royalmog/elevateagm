@@ -513,8 +513,9 @@ class Component extends DCLogic {
         const no = String(10 + Math.floor(Math.random() * 89));
         try { localStorage.setItem('agmReg', JSON.stringify({ name: f.name, email: f.email, no })); } catch (x) {}
         const first = f.name.trim().split(/\s+/)[0] || 'there';
-        const auto = 'Hi ' + first + ',\n\nYou are on the roster for the 2% Realty Annual Conference 2027 - Jersey Day.\n\nJersey number: #' + no + '\n\nWHEN: Friday, January 15, 2027, 8:30am to 4:00pm\nWHERE: Calgary Real Estate Board, 300 Manning Road NE, Calgary\nFOOD: Breakfast, lunch, and dinner at Hy\'s Steakhouse included\nDRESS: Jersey and jeans\nTICKET: $149 CAD\n\nSquare emails your payment receipt separately. If you did not finish checkout, you can pay here: ' + (this.props.squareLink ?? 'https://square.link/u/JZUedraF') + '\n\nEvent details: https://elevateagm.com\nQuestions: ' + to + '\n\nSee you on January 15.\n2% Realty';
-        if (to) fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '2% Conference registration: ' + f.name, name: f.name, email: f.email, phone: f.phone, dietary: f.diet || 'None', jersey: '#' + no, _template: 'table', _autoresponse: auto }) }).catch(() => {});
+        const last = (f.name.trim().split(/\s+/).pop() || '').toUpperCase();
+        fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: 'service_6r2h4sp', template_id: 'template_hzkms2j', user_id: 'ob9U6VMQIMDOZFk0X', template_params: { to_email: f.email, first_name: first, last_name: last, jersey: no, pay_link: this.props.squareLink ?? 'https://square.link/u/JZUedraF' } }) }).catch(() => {});
+        if (to) fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: '2% Conference registration: ' + f.name, name: f.name, email: f.email, phone: f.phone, dietary: f.diet || 'None', jersey: '#' + no, _template: 'table' }) }).catch(() => {});
         this.setState({ step: 3, jerseyNo: no });
       },
       back: () => this.setState({ step: 1 }),
